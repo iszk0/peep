@@ -1,0 +1,33 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Check formatting and dependencies
+        run: |
+          test -z "$(gofmt -l .)"
+          go mod tidy -diff
+          go mod verify
+          go vet ./...
+      - name: Run tests
+        run: |
+          go test -race ./...
+          python3 -B -m unittest discover -s tests
+          bash -n tests/isp-netns.sh
+      - name: Build and check version
+        run: |
+          go build -trimpath -o peep .
+          ./peep --version
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$(./peep --version)" = "peep $GITHUB_REF_NAME"
+          fi

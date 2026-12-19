@@ -1,0 +1,48 @@
+# Local builds and release archives
+/peep
+/peep.exe
+/bin/
+/build/
+/dist/
+*.test
+*.test.exe
+__debug_bin*
+
+# Go workspaces, coverage and profiling
+/go.work
+/go.work.sum
+/.cache/
+/coverage/
+coverage.out
+coverage.html
+*.prof
+*.pprof
+*.trace
+
+# Local network experiments and Python test tools
+*.pcap
+*.pcapng
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+.aws/
+.codex/
+.agents/
+
+# Editors and OS metadata
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
