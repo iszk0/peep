@@ -7,6 +7,8 @@
 
 Measure ICMP echo latency or TCP connection time for up to 128 hosts concurrently.
 
+![Peep plotting live ICMP latency to 1.1.1.1 and 8.8.8.8 over a shared 14-second window](docs/assets/demo.gif)
+
 ## Install with Go
 
 With [Go](https://go.dev/dl/) installed, run this from any directory to install the latest published version.
@@ -58,7 +60,37 @@ successful measurements. Percentiles use nearest ranks over the latest 4096
 successes. Other metrics cover the entire run. Ignore latency fields when
 success is zero and loss when attempts is zero.
 
+## Screenshots
+
+These captures show real ICMP sessions. Latency and loss depend on your connection.
+
+### Compact dashboard
+
+Sort six hosts by their latest round-trip time, highest first.
+
+```sh
+peep -compact -sort rtt -i 500ms 1.1.1.1 8.8.8.8 9.9.9.9 1.0.0.1 8.8.4.4 127.0.0.1
+```
+
+![Six hosts sorted by RTT with packet loss, average latency, probe count and TTL](docs/assets/compact.png)
+
+### Session summary
+
+Run for 15 seconds to see latency percentiles, jitter and a histogram of successful replies.
+
+```sh
+peep -w 15s -i 250ms -width 56 8.8.8.8
+```
+
+![Peep summary with 60 successful replies, 6.746 ms jitter and a two-bin latency histogram](docs/assets/summary.png)
+
 ## Compare links over time
+
+Recreate the animated demo with two hosts on the same time axis.
+
+```sh
+peep -i 250ms -window 14s -width 56 -height 5 -scale 60ms 1.1.1.1 8.8.8.8
+```
 
 ```sh
 ./peep -window 30s -width 60 -height 5 -scale 100ms -i 250ms 127.0.0.1 ::1
